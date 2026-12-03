@@ -14,12 +14,12 @@ DATA = {
  'en': dict(
   file='CV_Rivaldi_Syaputra_EN', lang='en', title='AI-Assisted Full-stack Developer & IT Support', city='Bandung, Indonesia',
   h=dict(summary='Summary', exp='Work Experience', proj='Projects', edu='Education', skills='Skills', cert='Certifications', org='Organizations'),
-  summary='Full-stack developer with a networking and IT support background. I build and maintain the ERP backoffice and REST API '
+  summary='AI-assisted full-stack developer with a networking and IT support background. I build and maintain the ERP backoffice and REST API '
           '(Next.js, NestJS, Prisma, PostgreSQL) used by 300+ people across 130+ outlets of an F&B company, covering access control, '
           'inventory, and financial reporting. Comfortable from the database to deployment: Linux, Docker, and CI/CD. '
           'I work with AI coding tools to move faster, and review and test the results myself.',
   exp=[
-   ('Full-stack Developer', 'Exo Drinks', 'Jan 2026 - Present', [
+   ('AI-Assisted Full-stack Developer', 'Exo Drinks', 'Jan 2026 - Present', [
     'Build and maintain the company ERP backoffice (Next.js 16, React 19, TypeScript) and its REST API (NestJS, Prisma, PostgreSQL), used by 300+ people across 130+ outlets, as part of a small development team.',
     'Designed role-based access control down to page and action level, on JWT authentication with refresh tokens.',
     'Developed the inventory modules: outlet and central-kitchen stock, stock transfer, and stock opname.',
@@ -55,12 +55,12 @@ DATA = {
  'id': dict(
   file='CV_Rivaldi_Syaputra_ID', lang='id', title='AI-Assisted Full-stack Developer & IT Support', city='Bandung, Indonesia',
   h=dict(summary='Ringkasan', exp='Pengalaman Kerja', proj='Proyek', edu='Pendidikan', skills='Keahlian', cert='Sertifikasi', org='Organisasi'),
-  summary='Full-stack developer dengan latar belakang jaringan dan IT support. Membangun dan memelihara backoffice ERP dan REST API '
+  summary='AI-assisted full-stack developer dengan latar belakang jaringan dan IT support. Membangun dan memelihara backoffice ERP dan REST API '
           '(Next.js, NestJS, Prisma, PostgreSQL) yang dipakai 300+ pengguna di 130+ outlet perusahaan F&B, mencakup hak akses, inventori, dan laporan keuangan. '
           'Terbiasa bekerja dari database sampai deployment: Linux, Docker, dan CI/CD. '
           'Bekerja dengan alat AI untuk mempercepat pengembangan, dengan peninjauan dan pengujian sendiri.',
   exp=[
-   ('Full-stack Developer', 'Exo Drinks', 'Jan 2026 - sekarang', [
+   ('AI-Assisted Full-stack Developer', 'Exo Drinks', 'Jan 2026 - sekarang', [
     'Membangun dan memelihara backoffice ERP perusahaan (Next.js 16, React 19, TypeScript) beserta REST API-nya (NestJS, Prisma, PostgreSQL) yang dipakai 300+ pengguna di 130+ outlet, dalam tim pengembang kecil.',
     'Merancang hak akses berbasis peran sampai tingkat halaman dan aksi, di atas autentikasi JWT dengan refresh token.',
     'Mengembangkan modul inventori: stok outlet dan central kitchen, transfer stok, dan stock opname.',

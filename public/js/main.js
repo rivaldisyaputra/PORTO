@@ -234,7 +234,7 @@ const commands = {
     about: { text: 'AI-Assisted Full-stack Developer & IT Support, based in Bandung, Indonesia.', go: 'about' },
     skills: { text: 'Full-stack & ERP, AI prompting, DevOps & monitoring, networking, web, IT support.', go: 'skills' },
     projects: { text: 'Ten projects: an ERP backoffice and API used across 130+ outlets, plus eight web projects.', go: 'projects' },
-    experience: { text: 'Full-stack developer at Exo Drinks since 2026, IT support and freelance work before that, UNIKOM, SMKN 4 Bandung.', go: 'experience' },
+    experience: { text: 'AI-assisted full-stack developer at Exo Drinks since 2026, IT support and freelance work before that, UNIKOM, SMKN 4 Bandung.', go: 'experience' },
     certs: { text: 'Eight certificates: Cisco Networking Academy, Hackpoint, Digitalent, Talenta AI.', go: 'certificates' },
     contact: { text: 'rivaldisyaputra029@gmail.com', go: 'contact' },
     cv: { text: 'Opening CV in a new tab.', open: CV },
