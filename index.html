@@ -267,7 +267,7 @@
             <!-- Bento: photo tile on the left spanning both rows, bio on top, three facts underneath -->
             <div class="stagger mt-10 grid gap-4 md:grid-cols-4">
                 <div class="relative max-h-96 overflow-hidden rounded-2xl border border-line md:row-span-2 md:max-h-none">
-                    <img src="./public/images/rivaldi.jpg" alt="Rivaldi Syaputra" width="720" height="1080" class="h-full w-full object-cover object-top">
+                    <img loading="lazy" decoding="async" src="./public/images/rivaldi.jpg" alt="Rivaldi Syaputra" width="720" height="1080" class="h-full w-full object-cover object-top">
                     <svg class="absolute bottom-3 right-3 h-24 w-24 text-sky" viewBox="0 0 120 120" aria-hidden="true">
                         <defs><path id="badge-circle" d="M16 60a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
                         <circle cx="60" cy="60" r="58" fill="#071226" stroke="#1d3157"/>
@@ -667,27 +667,27 @@
                         <li class="rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white">Automated tests (Vitest)</li>
                     </ul>
                     <ul data-panel="devops" role="tabpanel" class="flex flex-wrap gap-3">
-                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img src="./public/images/docker.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">Docker & Docker Compose</li>
-                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img src="./public/images/Github.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">CI/CD with GitHub Actions</li>
-                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img src="./public/images/Linux.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">Linux server administration</li>
-                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img src="./public/images/prometheus.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">Prometheus</li>
-                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img src="./public/images/grafana.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">Grafana</li>
+                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img loading="lazy" decoding="async" src="./public/images/docker.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">Docker & Docker Compose</li>
+                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img loading="lazy" decoding="async" src="./public/images/Github.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">CI/CD with GitHub Actions</li>
+                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img loading="lazy" decoding="async" src="./public/images/Linux.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">Linux server administration</li>
+                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img loading="lazy" decoding="async" src="./public/images/prometheus.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">Prometheus</li>
+                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img loading="lazy" decoding="async" src="./public/images/grafana.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">Grafana</li>
                         <li class="rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white">VMware & VirtualBox</li>
                     </ul>
                     <ul data-panel="net" role="tabpanel" class="flex flex-wrap gap-3">
-                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img src="./public/images/Cisco.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">Cisco routing & switching</li>
-                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img src="./public/images/Mikrotik.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">MikroTik RouterOS</li>
+                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img loading="lazy" decoding="async" src="./public/images/Cisco.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">Cisco routing & switching</li>
+                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img loading="lazy" decoding="async" src="./public/images/Mikrotik.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">MikroTik RouterOS</li>
                         <li class="rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white">TCP/IP, VLAN, VPN</li>
                         <li class="rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white">Firewall (iptables/nftables)</li>
                         <li class="rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white">Fortinet</li>
                         <li class="rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white">IDS/IPS</li>
                     </ul>
                     <ul data-panel="web" role="tabpanel" class="flex flex-wrap gap-3">
-                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img src="./public/images/4.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">HTML5</li>
-                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img src="./public/images/3.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">CSS3</li>
-                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img src="./public/images/Js.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">JavaScript</li>
-                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img src="./public/images/REACT.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">React</li>
-                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img src="./public/images/php.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">PHP & Laravel</li>
+                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img loading="lazy" decoding="async" src="./public/images/4.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">HTML5</li>
+                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img loading="lazy" decoding="async" src="./public/images/3.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">CSS3</li>
+                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img loading="lazy" decoding="async" src="./public/images/Js.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">JavaScript</li>
+                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img loading="lazy" decoding="async" src="./public/images/REACT.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">React</li>
+                        <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img loading="lazy" decoding="async" src="./public/images/php.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">PHP & Laravel</li>
                         <li class="rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white">Node.js</li>
                         <li class="rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white">Apache & Nginx</li>
                     </ul>
@@ -709,19 +709,25 @@
             <div class="mx-auto max-w-6xl px-5 py-24">
                 <p class="flex items-center gap-3 text-sm text-sky"><svg class="medal h-6 w-6" aria-hidden="true"><use href="#i-medal"/></svg>04 / experience</p>
                 <h2 class="mt-2 font-display text-3xl font-normal tracking-tight text-white sm:text-4xl">Experience & education</h2>
-                <!-- Left to right, oldest first -->
+                <!-- Left to right, newest first: the current job is what a recruiter looks for -->
                 <ol class="stagger mt-14 grid gap-10 md:grid-cols-2 md:gap-x-8 md:gap-y-12 lg:grid-cols-3">
                     <li class="tlh relative border-t border-line pt-8">
                         <span class="dot absolute -top-[7px] left-0 h-3 w-3 rotate-45 rounded-[2px] bg-sky" aria-hidden="true"></span>
-                        <p class="text-xs text-sky">2016 - 2019</p>
-                        <h3 class="mt-1 text-lg font-bold text-white">SMKN 4 Bandung</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-fog">Computer and Network Engineering. Network architecture, administration, and security, and operating system management.</p>
+                        <p class="text-xs text-sky">Jan 2026 - Present</p>
+                        <h3 class="mt-1 text-lg font-bold text-white">AI-Assisted Full-stack Developer, Exo Drinks</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-fog">Build and maintain the ERP backoffice and API used by 300+ people across 130+ outlets, with Next.js, NestJS, Prisma, and PostgreSQL: role-based access, inventory and stock opname, P&amp;L reporting, and audit logs.</p>
                     </li>
                     <li class="tlh relative border-t border-line pt-8">
                         <span class="dot absolute -top-[7px] left-0 h-3 w-3 rotate-45 rounded-[2px] bg-sky" aria-hidden="true"></span>
-                        <p class="text-xs text-sky">Oct - Dec 2018</p>
-                        <h3 class="mt-1 text-lg font-bold text-white">Intern, Kejaksaan Negeri Kota Bandung</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-fog">Maintained office computers and the network, and handled data entry.</p>
+                        <p class="text-xs text-sky">Sep - Dec 2025</p>
+                        <h3 class="mt-1 text-lg font-bold text-white">IT Support, Exo Drinks</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-fog">Hardware and software maintenance, CCTV systems, and training staff on vendor applications.</p>
+                    </li>
+                    <li class="tlh relative border-t border-line pt-8">
+                        <span class="dot absolute -top-[7px] left-0 h-3 w-3 rotate-45 rounded-[2px] bg-sky" aria-hidden="true"></span>
+                        <p class="text-xs text-sky">2023 - 2025</p>
+                        <h3 class="mt-1 text-lg font-bold text-white">Freelance Web Developer &amp; Owner, Guppy Pasundan</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-fog">Took on freelance web projects while running Guppy Pasundan, my guppy breeding business in Bandung, which sells online.</p>
                     </li>
                     <li class="tlh relative border-t border-line pt-8">
                         <span class="dot absolute -top-[7px] left-0 h-3 w-3 rotate-45 rounded-[2px] bg-sky" aria-hidden="true"></span>
@@ -732,21 +738,15 @@
                     </li>
                     <li class="tlh relative border-t border-line pt-8">
                         <span class="dot absolute -top-[7px] left-0 h-3 w-3 rotate-45 rounded-[2px] bg-sky" aria-hidden="true"></span>
-                        <p class="text-xs text-sky">2023 - 2025</p>
-                        <h3 class="mt-1 text-lg font-bold text-white">Freelance Web Developer &amp; Owner, Guppy Pasundan</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-fog">Took on freelance web projects while running Guppy Pasundan, my guppy breeding business in Bandung, which sells online.</p>
+                        <p class="text-xs text-sky">Oct - Dec 2018</p>
+                        <h3 class="mt-1 text-lg font-bold text-white">Intern, Kejaksaan Negeri Kota Bandung</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-fog">Maintained office computers and the network, and handled data entry.</p>
                     </li>
                     <li class="tlh relative border-t border-line pt-8">
                         <span class="dot absolute -top-[7px] left-0 h-3 w-3 rotate-45 rounded-[2px] bg-sky" aria-hidden="true"></span>
-                        <p class="text-xs text-sky">Sep - Dec 2025</p>
-                        <h3 class="mt-1 text-lg font-bold text-white">IT Support, Exo Drinks</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-fog">Hardware and software maintenance, CCTV systems, and training staff on vendor applications.</p>
-                    </li>
-                    <li class="tlh relative border-t border-line pt-8">
-                        <span class="dot absolute -top-[7px] left-0 h-3 w-3 rotate-45 rounded-[2px] bg-sky" aria-hidden="true"></span>
-                        <p class="text-xs text-sky">Jan 2026 - Present</p>
-                        <h3 class="mt-1 text-lg font-bold text-white">AI-Assisted Full-stack Developer, Exo Drinks</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-fog">Build and maintain the ERP backoffice and API used by 300+ people across 130+ outlets, with Next.js, NestJS, Prisma, and PostgreSQL: role-based access, inventory and stock opname, P&amp;L reporting, and audit logs.</p>
+                        <p class="text-xs text-sky">2016 - 2019</p>
+                        <h3 class="mt-1 text-lg font-bold text-white">SMKN 4 Bandung</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-fog">Computer and Network Engineering. Network architecture, administration, and security, and operating system management.</p>
                     </li>
                 </ol>
             </div>
@@ -759,42 +759,42 @@
             <h2 class="mt-2 font-display text-3xl font-normal tracking-tight text-white sm:text-4xl">Certificates</h2>
             <ul class="stagger mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <li><a href="./public/pdf/RIVALDI_SYAPUTRA_botcamp.pdf" target="_blank" rel="noopener" class="spot tilt flex h-full flex-col rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-sky">
-                    <span class="flex items-start justify-between"><img src="./public/images/hackpoint.jpg" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
+                    <span class="flex items-start justify-between"><img loading="lazy" decoding="async" src="./public/images/hackpoint.jpg" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
                     <span class="mt-4 block font-semibold leading-snug text-white">Hackpoint Bootcamp 1</span>
                     <span class="mt-auto block pt-3 text-xs text-fog">Hackpoint · 07/2025</span>
                 </a></li>
                 <li><a href="./public/pdf/Cybershield%202025%20-%20E%20Certificate-13.pdf" target="_blank" rel="noopener" class="spot tilt flex h-full flex-col rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-sky">
-                    <span class="flex items-start justify-between"><img src="./public/images/hackpoint.jpg" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
+                    <span class="flex items-start justify-between"><img loading="lazy" decoding="async" src="./public/images/hackpoint.jpg" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
                     <span class="mt-4 block font-semibold leading-snug text-white">Cybershield 2025</span>
                     <span class="mt-auto block pt-3 text-xs text-fog">Hackpoint · 04/2025</span>
                 </a></li>
                 <li><a href="./public/pdf/sertif%20cyber%20security.pdf" target="_blank" rel="noopener" class="spot tilt flex h-full flex-col rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-sky">
-                    <span class="flex items-start justify-between"><img src="./public/images/65406-logo-digitalent.jpg" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
+                    <span class="flex items-start justify-between"><img loading="lazy" decoding="async" src="./public/images/65406-logo-digitalent.jpg" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
                     <span class="mt-4 block font-semibold leading-snug text-white">Security Operations Analyst, Fresh Graduate Academy</span>
                     <span class="mt-auto block pt-3 text-xs text-fog">Digitalent · 04/2024</span>
                 </a></li>
                 <li><a href="./public/pdf/talenta%20ai.pdf" target="_blank" rel="noopener" class="spot tilt flex h-full flex-col rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-sky">
-                    <span class="flex items-start justify-between"><img src="./public/images/ta.png" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
+                    <span class="flex items-start justify-between"><img loading="lazy" decoding="async" src="./public/images/ta.png" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
                     <span class="mt-4 block font-semibold leading-snug text-white">Talenta AI Indonesia</span>
                     <span class="mt-auto block pt-3 text-xs text-fog">Talenta AI · 02/2024</span>
                 </a></li>
                 <li><a href="./public/pdf/RivaldiSyaputra-CyberOps%20Associa-certificate.pdf" target="_blank" rel="noopener" class="spot tilt flex h-full flex-col rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-sky">
-                    <span class="flex items-start justify-between"><img src="./public/images/Cisco.png" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
+                    <span class="flex items-start justify-between"><img loading="lazy" decoding="async" src="./public/images/Cisco.png" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
                     <span class="mt-4 block font-semibold leading-snug text-white">CyberOps Associate</span>
                     <span class="mt-auto block pt-3 text-xs text-fog">Course completion, Cisco Networking Academy · 09/2022</span>
                 </a></li>
                 <li><a href="./public/pdf/RivaldiSyaputra-CCNA2-UNIKOM-212-certificate.pdf" target="_blank" rel="noopener" class="spot tilt flex h-full flex-col rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-sky">
-                    <span class="flex items-start justify-between"><img src="./public/images/Cisco.png" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
+                    <span class="flex items-start justify-between"><img loading="lazy" decoding="async" src="./public/images/Cisco.png" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
                     <span class="mt-4 block font-semibold leading-snug text-white">CCNAv7: Switching, Routing, and Wireless Essentials</span>
                     <span class="mt-auto block pt-3 text-xs text-fog">Course completion, Cisco Networking Academy · 08/2022</span>
                 </a></li>
                 <li><a href="./public/pdf/RIVALDISYAPUTRA-2022_REKIN_CYBER-certificate.pdf" target="_blank" rel="noopener" class="spot tilt flex h-full flex-col rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-sky">
-                    <span class="flex items-start justify-between"><img src="./public/images/Cisco.png" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
+                    <span class="flex items-start justify-between"><img loading="lazy" decoding="async" src="./public/images/Cisco.png" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
                     <span class="mt-4 block font-semibold leading-snug text-white">Cybersecurity Essentials</span>
                     <span class="mt-auto block pt-3 text-xs text-fog">Course completion, Cisco Networking Academy · 06/2022</span>
                 </a></li>
                 <li><a href="./public/pdf/RIVALDISYAPUTRA-CCNA1-UNIKOM-212-certificate.pdf" target="_blank" rel="noopener" class="spot tilt flex h-full flex-col rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-sky">
-                    <span class="flex items-start justify-between"><img src="./public/images/Cisco.png" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
+                    <span class="flex items-start justify-between"><img loading="lazy" decoding="async" src="./public/images/Cisco.png" alt="" class="h-12 w-12 rounded-lg bg-white object-contain p-1"><svg class="h-4 w-4 text-fog"><use href="#i-arrow"/></svg></span>
                     <span class="mt-4 block font-semibold leading-snug text-white">CCNAv7: Introduction to Networks</span>
                     <span class="mt-auto block pt-3 text-xs text-fog">Course completion, Cisco Networking Academy · 02/2022</span>
                 </a></li>
