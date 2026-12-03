@@ -1,6 +1,6 @@
 # Rivaldi Syaputra — Portfolio
 
-Personal portfolio of Rivaldi Syaputra, Full-stack Developer & IT Support, based in Bandung, Indonesia.
+Personal portfolio of Rivaldi Syaputra, AI-Assisted Full-stack Developer & IT Support, based in Bandung, Indonesia.
 
 Live: https://rivaldi12.netlify.app
 

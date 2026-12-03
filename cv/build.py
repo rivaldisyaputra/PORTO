@@ -6,15 +6,18 @@ HERE = pathlib.Path(__file__).parent
 PDF_DIR = HERE.parent / 'public' / 'pdf'
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
-CONTACT = ['+62 896-5575-6358', 'rivaldisyaputra029@gmail.com', 'linkedin.com/in/rivaldis12112000', 'github.com/rivaldisyaputra', 'rivaldi12.netlify.app']
+CONTACT = [('+62 896-5575-6358', 'tel:+6289655756358'), ('rivaldisyaputra029@gmail.com', 'mailto:rivaldisyaputra029@gmail.com'),
+           ('linkedin.com/in/rivaldis12112000', 'https://linkedin.com/in/rivaldis12112000'), ('github.com/rivaldisyaputra', 'https://github.com/rivaldisyaputra'),
+           ('rivaldi12.netlify.app', 'https://rivaldi12.netlify.app')]
 
 DATA = {
  'en': dict(
-  file='CV_Rivaldi_Syaputra_EN', lang='en', title='Full-stack Developer & IT Support', city='Bandung, Indonesia',
+  file='CV_Rivaldi_Syaputra_EN', lang='en', title='AI-Assisted Full-stack Developer & IT Support', city='Bandung, Indonesia',
   h=dict(summary='Summary', exp='Work Experience', proj='Projects', edu='Education', skills='Skills', cert='Certifications', org='Organizations'),
   summary='Full-stack developer with a networking and IT support background. I build and maintain the ERP backoffice and REST API '
           '(Next.js, NestJS, Prisma, PostgreSQL) used by 300+ people across 130+ outlets of an F&B company, covering access control, '
-          'inventory, and financial reporting. Comfortable from the database to deployment: Linux, Docker, and CI/CD.',
+          'inventory, and financial reporting. Comfortable from the database to deployment: Linux, Docker, and CI/CD. '
+          'I work with AI coding tools to move faster, and review and test the results myself.',
   exp=[
    ('Full-stack Developer', 'Exo Drinks', 'Jan 2026 - Present', [
     'Build and maintain the company ERP backoffice (Next.js 16, React 19, TypeScript) and its REST API (NestJS, Prisma, PostgreSQL), used by 300+ people across 130+ outlets, as part of a small development team.',
@@ -33,7 +36,6 @@ DATA = {
   proj=[
    ('Undakan', 'in development', 'Tryout platform for the SKD CPNS exam: 110 questions on a 100-minute timer, explanations, passwordless sign-in, and an admin panel. Next.js 16, Payload CMS 3, PostgreSQL.'),
    ('Teman Air', 'rivaldi12.netlify.app/temanair', 'Dependency-free landing page for a swimming school: offline support, SEO structured data, WhatsApp sign-up form.'),
-   ('Tryout Online', 'github.com/rivaldisyaputra/TRYOUT', 'Tryout app with randomized questions, a countdown timer, and a leaderboard. PHP, JavaScript.'),
   ],
   edu=[('Universitas Komputer Indonesia (UNIKOM)', "Bachelor's degree, Computer Systems", '2019 - 2023'),
        ('SMKN 4 Bandung', 'Computer and Network Engineering', '2016 - 2019')],
@@ -41,6 +43,7 @@ DATA = {
           ('Data', 'PostgreSQL, Prisma, MySQL, Redis, Supabase'),
           ('DevOps', 'Docker, Docker Compose, GitHub Actions (CI/CD), Linux, Nginx, Apache, Prometheus, Grafana'),
           ('Networking and security', 'TCP/IP, VLAN, VPN, firewall (iptables/nftables), MikroTik, Cisco, Fortinet, IDS/IPS'),
+          ('AI-assisted development', 'Claude Code, Antigravity, ChatGPT, Gemini; prompt design, review and testing of AI-generated code'),
           ('IT support', 'Hardware and software maintenance, CCTV, user training'),
           ('Languages', 'Indonesian (native), English (intermediate)')],
   cert=['Hackpoint Bootcamp 1 and Cybershield 2025, Hackpoint (2025)',
@@ -50,11 +53,12 @@ DATA = {
        'Deputy Coordinating Minister for Character Development, BEM-U UNIKOM (2022/2023)'],
  ),
  'id': dict(
-  file='CV_Rivaldi_Syaputra_ID', lang='id', title='Full-stack Developer & IT Support', city='Bandung, Indonesia',
+  file='CV_Rivaldi_Syaputra_ID', lang='id', title='AI-Assisted Full-stack Developer & IT Support', city='Bandung, Indonesia',
   h=dict(summary='Ringkasan', exp='Pengalaman Kerja', proj='Proyek', edu='Pendidikan', skills='Keahlian', cert='Sertifikasi', org='Organisasi'),
   summary='Full-stack developer dengan latar belakang jaringan dan IT support. Membangun dan memelihara backoffice ERP dan REST API '
           '(Next.js, NestJS, Prisma, PostgreSQL) yang dipakai 300+ pengguna di 130+ outlet perusahaan F&B, mencakup hak akses, inventori, dan laporan keuangan. '
-          'Terbiasa bekerja dari database sampai deployment: Linux, Docker, dan CI/CD.',
+          'Terbiasa bekerja dari database sampai deployment: Linux, Docker, dan CI/CD. '
+          'Bekerja dengan alat AI untuk mempercepat pengembangan, dengan peninjauan dan pengujian sendiri.',
   exp=[
    ('Full-stack Developer', 'Exo Drinks', 'Jan 2026 - sekarang', [
     'Membangun dan memelihara backoffice ERP perusahaan (Next.js 16, React 19, TypeScript) beserta REST API-nya (NestJS, Prisma, PostgreSQL) yang dipakai 300+ pengguna di 130+ outlet, dalam tim pengembang kecil.',
@@ -73,7 +77,6 @@ DATA = {
   proj=[
    ('Undakan', 'dalam pengembangan', 'Platform tryout SKD CPNS: 110 soal dengan timer 100 menit, pembahasan, masuk tanpa kata sandi, dan panel admin. Next.js 16, Payload CMS 3, PostgreSQL.'),
    ('Teman Air', 'rivaldi12.netlify.app/temanair', 'Landing page sekolah renang tanpa dependensi: dukungan offline, structured data SEO, formulir daftar ke WhatsApp.'),
-   ('Tryout Online', 'github.com/rivaldisyaputra/TRYOUT', 'Aplikasi tryout dengan soal acak, timer hitung mundur, dan papan peringkat. PHP, JavaScript.'),
   ],
   edu=[('Universitas Komputer Indonesia (UNIKOM)', 'S1 Sistem Komputer', '2019 - 2023'),
        ('SMKN 4 Bandung', 'Teknik Komputer dan Jaringan', '2016 - 2019')],
@@ -81,6 +84,7 @@ DATA = {
           ('Data', 'PostgreSQL, Prisma, MySQL, Redis, Supabase'),
           ('DevOps', 'Docker, Docker Compose, GitHub Actions (CI/CD), Linux, Nginx, Apache, Prometheus, Grafana'),
           ('Jaringan dan keamanan', 'TCP/IP, VLAN, VPN, firewall (iptables/nftables), MikroTik, Cisco, Fortinet, IDS/IPS'),
+          ('Alat AI', 'Claude Code, Antigravity, ChatGPT, Gemini; prompt design, peninjauan dan pengujian kode hasil AI'),
           ('IT support', 'Pemeliharaan hardware dan software, CCTV, pelatihan pengguna'),
           ('Bahasa', 'Indonesia (penutur asli), Inggris (menengah)')],
   cert=['Hackpoint Bootcamp 1 dan Cybershield 2025, Hackpoint (2025)',
@@ -101,6 +105,7 @@ h1 { margin: 0; font-size: 19pt; letter-spacing: .2pt; }
 .contact { margin: 0; font-size: 8.8pt; color: #333; }
 h2 { margin: 7pt 0 3pt; padding-bottom: 2pt; border-bottom: 1pt solid #1d4e89; font-size: 10pt; text-transform: uppercase; letter-spacing: .8pt; color: #1d4e89; }
 p { margin: 0; }
+a { color: #1d4e89; text-decoration: none; }  /* real links, so they stay clickable in the PDF */
 .row { display: flex; justify-content: space-between; gap: 12pt; margin-top: 4pt; }
 .row:first-of-type { margin-top: 0; }
 .row b { font-size: 9.8pt; }
@@ -116,7 +121,7 @@ def e(t): return html.escape(t, quote=False)
 def render(d):
     h = d['h']; out = []
     out.append(f'<h1>Rivaldi Syaputra</h1><p class="role">{e(d["title"])}</p>')
-    out.append('<p class="contact">' + e(' | '.join([d['city']] + CONTACT)) + '</p>')
+    out.append('<p class="contact">' + ' | '.join([e(d['city'])] + [f'<a href="{href}">{e(text)}</a>' for text, href in CONTACT]) + '</p>')
     out.append(f'<h2>{h["summary"]}</h2><p>{e(d["summary"])}</p>')
     out.append(f'<h2>{h["exp"]}</h2>')
     for role, org, when, bullets in d['exp']:
@@ -124,7 +129,8 @@ def render(d):
         out.append('<ul>' + ''.join(f'<li>{e(b)}</li>' for b in bullets) + '</ul>')
     out.append(f'<h2>{h["proj"]}</h2>')
     for name, note, text in d['proj']:
-        out.append(f'<p class="item"><b>{e(name)}</b> ({e(note)}). {e(text)}</p>')
+        shown = f'<a href="https://{note}">{e(note)}</a>' if '.' in note and ' ' not in note else e(note)  # a note that is an address becomes a link
+        out.append(f'<p class="item"><b>{e(name)}</b> ({shown}). {e(text)}</p>')
     out.append(f'<h2>{h["edu"]}</h2>')
     for school, major, when in d['edu']:
         out.append(f'<div class="row"><span><b>{e(school)}</b>, {e(major)}</span><span class="when">{e(when)}</span></div>')

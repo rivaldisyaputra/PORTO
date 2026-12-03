@@ -231,7 +231,7 @@ const input = $('term-in');
 const CV = './public/pdf/CV_Rivaldi_Syaputra_EN.pdf';
 const commands = {
     help: { text: 'Commands: about, skills, projects, experience, certs, contact, cv, clear' },
-    about: { text: 'Full-stack Developer & IT Support, based in Bandung, Indonesia.', go: 'about' },
+    about: { text: 'AI-Assisted Full-stack Developer & IT Support, based in Bandung, Indonesia.', go: 'about' },
     skills: { text: 'Full-stack & ERP, AI prompting, DevOps & monitoring, networking, web, IT support.', go: 'skills' },
     projects: { text: 'Ten projects: an ERP backoffice and API used across 130+ outlets, plus eight web projects.', go: 'projects' },
     experience: { text: 'Full-stack developer at Exo Drinks since 2026, IT support and freelance work before that, UNIKOM, SMKN 4 Bandung.', go: 'experience' },
