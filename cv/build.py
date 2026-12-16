@@ -33,7 +33,7 @@ DATA = {
     'Ran Guppy Pasundan, a guppy breeding business that sells online, and built its storefront (Next.js, Supabase).']),
   ],
   proj=[
-   ('Undakan', 'in development', 'Tryout platform for the SKD CPNS exam: 110 questions on a 100-minute timer, scheduled mass tryouts with a ranking, Office practice. Next.js 16, Payload CMS 3, PostgreSQL, Docker.'),
+   ('Senam Otak', 'senam-otak.com', 'Live tryout platform for the SKD CPNS exam: 110 questions on a 100-minute timer, scheduled mass tryouts with a ranking, Office practice. Next.js 16, Payload CMS 3, PostgreSQL, Docker.'),
    ('Teman Air', 'rivaldi12.netlify.app/temanair', 'Dependency-free landing page for a swimming school: offline support, SEO structured data, WhatsApp sign-up form.'),
   ],
   edu=[('Universitas Komputer Indonesia (UNIKOM)', "Bachelor's degree, Computer Systems", '2019 - 2023'),
@@ -73,7 +73,7 @@ DATA = {
     'Menjalankan Guppy Pasundan, usaha guppy yang berjualan online, dan membangun toko online-nya (Next.js, Supabase).']),
   ],
   proj=[
-   ('Undakan', 'dalam pengembangan', 'Platform tryout SKD CPNS: 110 soal dengan timer 100 menit, tryout akbar terjadwal dengan peringkat, latihan Office. Next.js 16, Payload CMS 3, PostgreSQL, Docker.'),
+   ('Senam Otak', 'senam-otak.com', 'Platform tryout SKD CPNS yang sudah live: 110 soal dengan timer 100 menit, tryout akbar terjadwal dengan peringkat, latihan Office. Next.js 16, Payload CMS 3, PostgreSQL, Docker.'),
    ('Teman Air', 'rivaldi12.netlify.app/temanair', 'Landing page sekolah renang tanpa dependensi: dukungan offline, structured data SEO, formulir daftar ke WhatsApp.'),
   ],
   edu=[('Universitas Komputer Indonesia (UNIKOM)', 'S1 Sistem Komputer', '2019 - 2023'),
