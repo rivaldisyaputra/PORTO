@@ -55,7 +55,7 @@
         .stagger > :nth-child(2) { transition-delay: .08s; } .stagger > :nth-child(3) { transition-delay: .16s; }
         .stagger > :nth-child(4) { transition-delay: .24s; } .stagger > :nth-child(5) { transition-delay: .32s; }
         .stagger > :nth-child(6) { transition-delay: .40s; } .stagger > :nth-child(7) { transition-delay: .48s; }
-        .stagger > :nth-child(8) { transition-delay: .56s; } .stagger > :nth-child(9) { transition-delay: .64s; }
+        .stagger > :nth-child(8) { transition-delay: .56s; } .stagger > :nth-child(9) { transition-delay: .64s; } .stagger > :nth-child(10) { transition-delay: .72s; }
 
         /* Hero items rise in on load; delay is set inline per item */
         .js .rise { animation: rise .8s cubic-bezier(.2, .7, .2, 1) backwards; }
@@ -225,7 +225,7 @@
                     <div style="animation-delay: .4s" class="rise mt-12 flex gap-10 border-t border-line pt-6">
                         <div><p class="font-display text-4xl text-white" data-count="130" data-suffix="+">130+</p><p class="mt-1 text-xs text-fog">Outlets on the ERP</p></div>
                         <div><p class="font-display text-4xl text-white" data-count="300" data-suffix="+">300+</p><p class="mt-1 text-xs text-fog">ERP users</p></div>
-                        <div><p class="font-display text-4xl text-white" data-count="10">10</p><p class="mt-1 text-xs text-fog">Projects</p></div>
+                        <div><p class="font-display text-4xl text-white" data-count="11">11</p><p class="mt-1 text-xs text-fog">Projects</p></div>
                     </div>
                 </div>
 
@@ -360,20 +360,55 @@
             <div class="stagger mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <article class="spot tilt group flex flex-col overflow-hidden rounded-2xl border border-line bg-panel">
                     <div class="strip" aria-hidden="true"></div>
-                    <div class="overflow-hidden"><img src="./public/images/proj-undakan.jpg" alt="Undakan tryout platform home page" loading="lazy" class="h-44 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"></div>
+                    <div class="overflow-hidden"><img src="./public/images/proj-absensi.jpg" alt="Exo Absensi app screens: home, clock in, face check, history" loading="lazy" class="h-44 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"></div>
                     <div class="flex flex-1 flex-col p-6">
                         <p class="font-display text-3xl text-sky/40" aria-hidden="true">03</p>
+                        <h3 class="mt-2 text-lg font-bold text-white">Exo Absensi</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-fog">A face-recognition attendance system for Exo Drinks: an Android and iOS app for clocking in at the outlet, an API that makes the match and geofence decisions, and a back office for HR.</p>
+                        <p class="mt-4 text-xs text-sky">React Native · Expo · Fastify · PostgreSQL · OpenCV</p>
+                        <div class="detail mt-4 space-y-3 border-t border-line pt-4 text-sm leading-relaxed text-fog">
+                            <p>Attendance for staff spread across many outlets, where the main risks are clocking in for someone else and clocking in from somewhere else. Security comes first in every design decision, then speed.</p>
+                            <h4 class="text-xs text-sky">Features</h4>
+                            <ul class="list-disc space-y-1 pl-5"><li>Clock in and out with face matching: blink check plus on-device anti-spoofing before anything is sent</li><li>Face photos never leave the phone: only a 128-number face embedding goes to the server, which makes the match decision</li><li>Face templates stored encrypted (AES-256-GCM); clock time taken from the server, not the phone</li><li>Geofence per outlet checked on the server; poor GPS accuracy and mock locations are rejected and logged</li><li>One active phone per employee, rotating refresh tokens, rate limits, and an audit log</li><li>Back office for HR with two-factor sign-in, outlet radius on a map, and employee management</li></ul>
+                            <h4 class="text-xs text-sky">My role</h4>
+                            <p>Part of my work at Exo Drinks, built with AI coding agents: from the specification and 71 mockup screens to the API, the mobile app, the back office, and automated tests.</p>
+                            <h4 class="text-xs text-sky">Stack</h4>
+                            <p>React Native (Expo, TypeScript), react-native-vision-camera with ML Kit, OpenCV SFace and MiniFASNet on ONNX Runtime; Node.js 22, Fastify, zod, PostgreSQL 16; React and Vite with Leaflet for the back office.</p>
+                            <h4 class="text-xs text-sky">Status</h4>
+                            <p>Phase 1 in development and testing on real phones. Internal system, so there is no public link; the screens shown are mockups with sample data.</p>
+                            <h4 class="text-xs text-sky">Flow</h4>
+                            <ol class="list-decimal space-y-1 pl-5"><li>The employee signs in on the phone, which becomes their only active device.</li><li>They give biometric consent and register their face.</li><li>To clock in, the app checks their location against the outlet radius.</li><li>A selfie with a blink check is turned into a face embedding on the phone.</li><li>The server compares it with the encrypted template and records the time.</li><li>HR sees today's attendance and monthly recaps in the back office.</li></ol>
+                            <h4 class="text-xs text-sky">Screens</h4>
+                            <div class="shots grid gap-3 sm:grid-cols-2">
+                                <figure><a href="./public/images/projects/absensi-1.jpg" target="_blank" rel="noopener"><img src="./public/images/projects/absensi-1.jpg" alt="Exo Absensi: App: home, clock in, face check, history" loading="lazy" class="w-full rounded-lg border border-line"></a><figcaption class="mt-1 text-xs">App: home, clock in, face check, history</figcaption></figure>
+                                <figure><a href="./public/images/projects/absensi-2.jpg" target="_blank" rel="noopener"><img src="./public/images/projects/absensi-2.jpg" alt="Exo Absensi: Back office dashboard" loading="lazy" class="w-full rounded-lg border border-line"></a><figcaption class="mt-1 text-xs">Back office dashboard</figcaption></figure>
+                                <figure><a href="./public/images/projects/absensi-3.jpg" target="_blank" rel="noopener"><img src="./public/images/projects/absensi-3.jpg" alt="Exo Absensi: Today's attendance" loading="lazy" class="w-full rounded-lg border border-line"></a><figcaption class="mt-1 text-xs">Today's attendance</figcaption></figure>
+                                <figure><a href="./public/images/projects/absensi-4.jpg" target="_blank" rel="noopener"><img src="./public/images/projects/absensi-4.jpg" alt="Exo Absensi: Outlets and radius" loading="lazy" class="w-full rounded-lg border border-line"></a><figcaption class="mt-1 text-xs">Outlets and radius</figcaption></figure>
+                            </div>
+                            <p class="pdf"><a href="./public/pdf/projects/exo-absensi.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-full border border-line px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:border-sky hover:text-sky">Project PDF <svg class="h-4 w-4"><use href="#i-arrow"/></svg></a></p>
+                        </div>
+                        <div class="mt-auto flex items-center gap-4 pt-5">
+                            <button type="button" data-detail class="detail-btn items-center gap-1 rounded-full border border-line px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:border-sky hover:text-sky">Details</button>
+                            <span class="text-xs text-fog">Internal, in development</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="spot tilt group flex flex-col overflow-hidden rounded-2xl border border-line bg-panel">
+                    <div class="strip" aria-hidden="true"></div>
+                    <div class="overflow-hidden"><img src="./public/images/proj-undakan.jpg" alt="Undakan tryout platform home page" loading="lazy" class="h-44 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"></div>
+                    <div class="flex flex-1 flex-col p-6">
+                        <p class="font-display text-3xl text-sky/40" aria-hidden="true">04</p>
                         <h3 class="mt-2 text-lg font-bold text-white">Undakan</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-fog">A tryout platform for the SKD CPNS and Kedinasan exams: 110 questions on a single 100-minute timer, a flag-for-review button, explanations for every question, and passwordless email sign-in. Admin runs on Payload CMS inside the same app.</p>
-                        <p class="mt-4 text-xs text-sky">Next.js · Payload CMS · PostgreSQL · TypeScript</p>
+                        <p class="mt-2 text-sm leading-relaxed text-fog">A tryout platform for the SKD CPNS and Kedinasan exams: 110 questions on one 100-minute timer, explanations for every question, scheduled mass tryouts with a ranking, Office skills practice, and passwordless email sign-in. Admin runs on Payload CMS inside the same app.</p>
+                        <p class="mt-4 text-xs text-sky">Next.js · Payload CMS · PostgreSQL · Docker</p>
                         <div class="detail mt-4 space-y-3 border-t border-line pt-4 text-sm leading-relaxed text-fog">
                             <p>A practice platform for the SKD exam used in CPNS and Kedinasan selection. The goal is a tryout that feels like exam day and still loads fast on a phone.</p>
                             <h4 class="text-xs text-sky">Features</h4>
-                            <ul class="list-disc space-y-1 pl-5"><li>110 questions across three subtests (TWK, TIU, TKP) on one 100-minute timer</li><li>Flag-for-review button, question navigation, and autosave</li><li>Explanations for every question and a result page</li><li>Passwordless sign-in by email</li><li>Admin inside the same app, with views for orders, attempts, users, and reconciliation</li></ul>
+                            <ul class="list-disc space-y-1 pl-5"><li>110 questions across three subtests (TWK, TIU, TKP) on one 100-minute timer</li><li>Flag-for-review button, question navigation, and autosave</li><li>Explanations for every question and a result page</li><li>Passwordless sign-in by email</li><li>TO Akbar: scheduled mass tryouts with check-in, a national-style ranking, and email reminders the day before and on the day</li><li>Office skills practice: four question packages per application, bought per package</li><li>Free color blindness test and a 7-day precision game</li><li>Admin inside the same app, with views for orders, attempts, users, and reconciliation</li></ul>
                             <h4 class="text-xs text-sky">Stack</h4>
-                            <p>Next.js 16, Payload CMS 3, PostgreSQL 16, TypeScript.</p>
+                            <p>Next.js 16, Payload CMS 3, PostgreSQL 16, TypeScript. Runs in Docker on a VPS behind Caddy, with HTTP/3.</p>
                             <h4 class="text-xs text-sky">Status</h4>
-                            <p>Phase 1, in development. Not public yet.</p>
+                            <p>In development, running on a staging server. Not public yet.</p>
                             <h4 class="text-xs text-sky">Flow</h4>
                             <ol class="list-decimal space-y-1 pl-5"><li>Visitor lands on the home page and opens the catalogue.</li><li>Picks a tryout: the free one starts right away, paid ones go to a product page and checkout.</li><li>Signs in with an email and a one-time code; the account is created on the first sign-in.</li><li>Works through 110 questions on one 100-minute timer, flagging doubtful ones while answers save automatically.</li><li>Submits and sees the score of each subtest against its passing grade.</li><li>Opens the explanation for every question.</li></ol>
                             <h4 class="text-xs text-sky">Screens</h4>
@@ -383,12 +418,13 @@
                                 <figure><a href="./public/images/projects/undakan-3.jpg" target="_blank" rel="noopener"><img src="./public/images/projects/undakan-3.jpg" alt="Undakan: Product page" loading="lazy" class="w-full rounded-lg border border-line"></a><figcaption class="mt-1 text-xs">Product page</figcaption></figure>
                                 <figure><a href="./public/images/projects/undakan-4.jpg" target="_blank" rel="noopener"><img src="./public/images/projects/undakan-4.jpg" alt="Undakan: Sign-in" loading="lazy" class="w-full rounded-lg border border-line"></a><figcaption class="mt-1 text-xs">Sign-in</figcaption></figure>
                                 <figure><a href="./public/images/projects/undakan-5.jpg" target="_blank" rel="noopener"><img src="./public/images/projects/undakan-5.jpg" alt="Undakan: Sample result" loading="lazy" class="w-full rounded-lg border border-line"></a><figcaption class="mt-1 text-xs">Sample result</figcaption></figure>
+                                <figure><a href="./public/images/projects/undakan-6.jpg" target="_blank" rel="noopener"><img src="./public/images/projects/undakan-6.jpg" alt="Undakan: Precision game and Office practice packages" loading="lazy" class="w-full rounded-lg border border-line"></a><figcaption class="mt-1 text-xs">Precision game and Office practice packages</figcaption></figure>
                             </div>
                             <p class="pdf"><a href="./public/pdf/projects/undakan.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-full border border-line px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:border-sky hover:text-sky">Project PDF <svg class="h-4 w-4"><use href="#i-arrow"/></svg></a></p>
                         </div>
                         <div class="mt-auto flex items-center gap-4 pt-5">
                             <button type="button" data-detail class="detail-btn items-center gap-1 rounded-full border border-line px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:border-sky hover:text-sky">Details</button>
-                            <span class="text-xs text-fog">In development, not public yet</span>
+                            <span class="text-xs text-fog">In development, on staging</span>
                         </div>
                     </div>
                 </article>
@@ -396,7 +432,7 @@
                     <div class="strip" aria-hidden="true"></div>
                     <div class="overflow-hidden"><img src="./public/images/proj-guppy.jpg" alt="Guppy Pasundan storefront home page" loading="lazy" class="h-44 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"></div>
                     <div class="flex flex-1 flex-col p-6">
-                        <p class="font-display text-3xl text-sky/40" aria-hidden="true">04</p>
+                        <p class="font-display text-3xl text-sky/40" aria-hidden="true">05</p>
                         <h3 class="mt-2 text-lg font-bold text-white">Guppy Pasundan</h3>
                         <p class="mt-2 text-sm leading-relaxed text-fog">The online storefront for Guppy Pasundan, my own guppy breeding business in Bandung: catalogue, cart, gallery, and an admin area for managing products.</p>
                         <p class="mt-4 text-xs text-sky">Next.js · Supabase · TypeScript</p>
@@ -430,7 +466,7 @@
                     <div class="strip" aria-hidden="true"></div>
                     <div class="overflow-hidden"><img src="./public/images/proj-temanair.jpg" alt="Teman Air swimming school landing page" loading="lazy" class="h-44 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"></div>
                     <div class="flex flex-1 flex-col p-6">
-                        <p class="font-display text-3xl text-sky/40" aria-hidden="true">05</p>
+                        <p class="font-display text-3xl text-sky/40" aria-hidden="true">06</p>
                         <h3 class="mt-2 text-lg font-bold text-white">Teman Air</h3>
                         <p class="mt-2 text-sm leading-relaxed text-fog">A landing page for a swimming school, built without dependencies: responsive layout, SEO structured data, offline support through a service worker, and a sign-up form that opens WhatsApp.</p>
                         <p class="mt-4 text-xs text-sky">HTML · CSS · JavaScript · PWA</p>
@@ -464,7 +500,7 @@
                     <div class="strip" aria-hidden="true"></div>
                     <div class="overflow-hidden"><img src="./public/images/proj-undangan.jpg" alt="Digital wedding invitation cover screen" loading="lazy" class="h-44 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"></div>
                     <div class="flex flex-1 flex-col p-6">
-                        <p class="font-display text-3xl text-sky/40" aria-hidden="true">06</p>
+                        <p class="font-display text-3xl text-sky/40" aria-hidden="true">07</p>
                         <h3 class="mt-2 text-lg font-bold text-white">Digital wedding invitation</h3>
                         <p class="mt-2 text-sm leading-relaxed text-fog">A single-file wedding invitation with a cover screen, photo gallery, and background music. A small Python script bundles the page and its assets into one HTML file.</p>
                         <p class="mt-4 text-xs text-sky">HTML · CSS · JavaScript · Python</p>
@@ -496,7 +532,7 @@
                     <div class="strip" aria-hidden="true"></div>
                     <div class="overflow-hidden"><img src="./public/images/senam-otak.jpg" alt="Tryout Online V 1.0.0 screenshot" loading="lazy" class="h-44 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"></div>
                     <div class="flex flex-1 flex-col p-6">
-                        <p class="font-display text-3xl text-sky/40" aria-hidden="true">07</p>
+                        <p class="font-display text-3xl text-sky/40" aria-hidden="true">08</p>
                         <h3 class="mt-2 text-lg font-bold text-white">Tryout Online V 1.0.0</h3>
                         <p class="mt-2 text-sm leading-relaxed text-fog">A responsive web-based practice platform with multiple test modules: Tryout, Quiz, Precision games, and a Color Blindness Test.</p>
                         <p class="mt-4 text-xs text-sky">React · JavaScript · JSON · GitHub Actions · AWS</p>
@@ -527,7 +563,7 @@
                     <div class="strip" aria-hidden="true"></div>
                     <div class="overflow-hidden"><img src="./public/images/web1.png" alt="Hospital recommendation website screenshot" loading="lazy" class="h-44 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"></div>
                     <div class="flex flex-1 flex-col p-6">
-                        <p class="font-display text-3xl text-sky/40" aria-hidden="true">08</p>
+                        <p class="font-display text-3xl text-sky/40" aria-hidden="true">09</p>
                         <h3 class="mt-2 text-lg font-bold text-white">Hospital recommendations for BPJS eye patients</h3>
                         <p class="mt-2 text-sm leading-relaxed text-fog">A recommendation system that uses the Weighted Product method to help BPJS participants in Bandung choose a hospital for eye diseases.</p>
                         <p class="mt-4 text-xs text-sky">PHP · MySQL · HTML · CSS</p>
@@ -558,7 +594,7 @@
                     <div class="strip" aria-hidden="true"></div>
                     <div class="overflow-hidden"><img src="./public/images/porto.jpg" alt="Portfolio website screenshot" loading="lazy" class="h-44 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"></div>
                     <div class="flex flex-1 flex-col p-6">
-                        <p class="font-display text-3xl text-sky/40" aria-hidden="true">09</p>
+                        <p class="font-display text-3xl text-sky/40" aria-hidden="true">10</p>
                         <h3 class="mt-2 text-lg font-bold text-white">Portfolio</h3>
                         <p class="mt-2 text-sm leading-relaxed text-fog">This website: a single responsive page with an interactive terminal and animated woven patterns, built with HTML and Tailwind CSS and deployed to Netlify on every push.</p>
                         <p class="mt-4 text-xs text-sky">HTML · Tailwind CSS · JavaScript · Netlify</p>
@@ -594,7 +630,7 @@
                     <div class="strip" aria-hidden="true"></div>
                     <div class="overflow-hidden"><img src="./public/images/tryout.jpg" alt="Tryout Online screenshot" loading="lazy" class="h-44 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"></div>
                     <div class="flex flex-1 flex-col p-6">
-                        <p class="font-display text-3xl text-sky/40" aria-hidden="true">10</p>
+                        <p class="font-display text-3xl text-sky/40" aria-hidden="true">11</p>
                         <h3 class="mt-2 text-lg font-bold text-white">Tryout Online</h3>
                         <p class="mt-2 text-sm leading-relaxed text-fog">An online tryout app with category selection, randomized questions, question navigation, a 90-minute countdown, and a top 15 leaderboard.</p>
                         <p class="mt-4 text-xs text-sky">PHP · JavaScript · JSON · Bootstrap</p>
@@ -665,6 +701,9 @@
                         <li class="rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white">P&L reporting & Excel export</li>
                         <li class="rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white">Audit logging</li>
                         <li class="rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white">Automated tests (Vitest)</li>
+                        <li class="rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white">React Native &amp; Expo (mobile)</li>
+                        <li class="rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white">Fastify &amp; zod APIs</li>
+                        <li class="rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white">Face recognition (OpenCV SFace, ONNX)</li>
                     </ul>
                     <ul data-panel="devops" role="tabpanel" class="flex flex-wrap gap-3">
                         <li class="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm font-medium text-white"><img loading="lazy" decoding="async" src="./public/images/docker.png" alt="" class="h-7 w-7 rounded bg-white object-contain p-0.5">Docker & Docker Compose</li>

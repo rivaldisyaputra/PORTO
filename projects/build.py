@@ -46,4 +46,4 @@ for card in re.findall(r'<article .*?</article>', html, flags=re.S):
     pathlib.Path(f.name).unlink()
     built += 1
     print('built', pdf.name)
-assert built == 8, built  # self-check: every non-ERP project must get a PDF
+assert built == 9, built  # self-check: every non-ERP project must get a PDF
