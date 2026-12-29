@@ -64,7 +64,7 @@ DATA = {
     'Mengembangkan modul inventori: stok outlet dan central kitchen, transfer stok, dan stock opname.',
     'Membangun laporan P&L dan shrinkage dengan grafik dan ekspor Excel, didukung cache Redis dan job terjadwal.',
     'Menerapkan audit log per pengguna dan waktu; menulis migrasi dan pengujian otomatis.',
-    'Membangun Exo Absensi, aplikasi absen pengenalan wajah: aplikasi Expo, API Fastify dan PostgreSQL, back office React dengan 2FA, anti-spoofing di HP, dan geofence di server.']),
+    'Sedang membangun Exo Absensi, aplikasi absen pengenalan wajah: aplikasi Expo, API Fastify dan PostgreSQL, back office React dengan 2FA, anti-spoofing di HP, dan geofence di server.']),
    ('IT Support', 'Exo Drinks', 'Sep 2025 - Des 2025', [
     'Memelihara hardware, software, dan CCTV di 150 outlet, menangani kendala pengguna, dan melatih staf memakai aplikasi vendor.']),
    ('Freelance Web Developer & Pemilik Usaha', 'Guppy Pasundan', '2023 - 2025', [
@@ -102,7 +102,7 @@ h1 { margin: 0; font-size: 19pt; letter-spacing: .2pt; }
 h2 { margin: 7pt 0 3pt; padding-bottom: 2pt; border-bottom: 1pt solid #1d4e89; font-size: 10pt; text-transform: uppercase; letter-spacing: .8pt; color: #1d4e89; }
 p { margin: 0; }
 a { color: #1d4e89; text-decoration: none; }  /* real links, so they stay clickable in the PDF */
-.row { display: flex; justify-content: space-between; gap: 12pt; margin-top: 4pt; }
+.row { margin-top: 4pt; }  /* date in the same line of text: some parsers misplace a right-aligned one */
 .row:first-of-type { margin-top: 0; }
 .row b { font-size: 9.8pt; }
 .when { white-space: nowrap; color: #333; }
@@ -121,7 +121,7 @@ def render(d):
     out.append(f'<h2>{h["summary"]}</h2><p>{e(d["summary"])}</p>')
     out.append(f'<h2>{h["exp"]}</h2>')
     for role, org, when, bullets in d['exp']:
-        out.append(f'<div class="row"><span><b>{e(role)}</b>, {e(org)}</span><span class="when">{e(when)}</span></div>')
+        out.append(f'<div class="row"><b>{e(role)}</b>, {e(org)} <span class="when">| {e(when)}</span></div>')
         out.append('<ul>' + ''.join(f'<li>{e(b)}</li>' for b in bullets) + '</ul>')
     out.append(f'<h2>{h["proj"]}</h2>')
     for name, note, text in d['proj']:
@@ -129,7 +129,7 @@ def render(d):
         out.append(f'<p class="item"><b>{e(name)}</b> ({shown}). {e(text)}</p>')
     out.append(f'<h2>{h["edu"]}</h2>')
     for school, major, when in d['edu']:
-        out.append(f'<div class="row"><span><b>{e(school)}</b>, {e(major)}</span><span class="when">{e(when)}</span></div>')
+        out.append(f'<div class="row"><b>{e(school)}</b>, {e(major)} <span class="when">| {e(when)}</span></div>')
     out.append(f'<h2>{h["skills"]}</h2>')
     for k, v in d['skills']:
         out.append(f'<p class="item"><b>{e(k)}:</b> {e(v)}</p>')
