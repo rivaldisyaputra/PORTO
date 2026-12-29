@@ -34,6 +34,7 @@
 
     <style>
         html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+        main { overflow-x: clip; } /* tilted cards stick out a little; clip, unlike hidden, keeps position: sticky working */
         [hidden] { display: none !important; } /* Tailwind's .flex would otherwise override the hidden attribute */
 
         /* Cards light up under the pointer; main.js sets --mx / --my */
@@ -50,12 +51,34 @@
         .js .reveal.in { opacity: 1; transform: none; }
 
         /* Children of a .stagger container follow their section in, one after another */
-        .js .reveal .stagger > * { opacity: 0; transform: translateY(18px); transition: opacity .6s ease-out, transform .6s ease-out; }
+        .js .reveal .stagger > * { opacity: 0; transform: perspective(900px) translateY(50px) rotateX(-28deg); transition: opacity .6s ease-out, transform .6s ease-out; }
         .js .reveal.in .stagger > * { opacity: 1; transform: none; }
         .stagger > :nth-child(2) { transition-delay: .08s; } .stagger > :nth-child(3) { transition-delay: .16s; }
         .stagger > :nth-child(4) { transition-delay: .24s; } .stagger > :nth-child(5) { transition-delay: .32s; }
         .stagger > :nth-child(6) { transition-delay: .40s; } .stagger > :nth-child(7) { transition-delay: .48s; }
         .stagger > :nth-child(8) { transition-delay: .56s; } .stagger > :nth-child(9) { transition-delay: .64s; } .stagger > :nth-child(10) { transition-delay: .72s; }
+
+        /* 3D world (scene.js): once it runs, it replaces the flat backdrop */
+        .world-canvas { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+        .world .weave, .world #weave, .world #rosette { display: none; }
+        .world #skills, .world #experience { background: rgba(7, 18, 38, .84); } /* long text needs a calm background */
+        .world #hero p, .world #contact p, .world h2 { text-shadow: 0 0 10px #071226, 0 0 4px #071226; }
+        .world #hero, .world #contact { background: radial-gradient(ellipse 58% 48% at 24% 50%, rgba(7, 18, 38, .88) 40%, transparent); }
+        @media (max-width: 1023px) { .world #hero, .world #contact { background: linear-gradient(transparent, rgba(7, 18, 38, .65) 10% 90%, transparent); } } /* text spans the full width there */
+
+        /* Project flight: main.js adds .flight, makes the section tall, and moves the cards along z while the stage stays put */
+        #flight-toggle { display: none; }
+        .can-fly #flight-toggle { display: inline-flex; }
+        #projects.flight { max-width: none; padding: 0; scroll-margin-top: -5rem; } /* cancels scroll-padding, so links land with the stage in place */
+        .flight .stage { position: sticky; top: 0; height: 100vh; overflow: clip; perspective: 1100px; }
+        .flight .stage-head { position: relative; z-index: 20; max-width: 72rem; margin: 0 auto; padding: 5.5rem 1.25rem 0; }
+        .flight .stagger { display: contents; }
+        .js #projects.flight article { position: absolute; left: 50%; top: calc(50% + 4rem); width: min(33rem, 88vw); transition: none; }
+        .js #projects.flight article.grid { width: min(58rem, 88vw); }
+
+        /* Photo tile: the badge floats in front of the photo when the tile tilts */
+        .deep { transform-style: preserve-3d; }
+        .deep > svg { transform: translateZ(55px); }
 
         /* Hero items rise in on load; delay is set inline per item */
         .js .rise { animation: rise .8s cubic-bezier(.2, .7, .2, 1) backwards; }
@@ -147,7 +170,8 @@
         .detail-btn { display: none; }
         .js .detail-btn { display: inline-flex; }
         .js article .detail { display: none; }
-        dialog[open] { animation: rise .3s ease-out; }
+        dialog[open] { animation: flip .45s cubic-bezier(.2, .7, .2, 1); }
+        @keyframes flip { from { opacity: 0; transform: perspective(1200px) rotateY(-70deg) scale(.85); } }
         /* The dialog sits in the browser's top layer, above our diamond cursor, so give the system cursor back while it is open */
         .modal-open, .modal-open * { cursor: auto !important; }
         .modal-open .cursor { display: none; }
@@ -233,7 +257,7 @@
                     <div id="rosette" class="rosette pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(46rem,160%)] -translate-x-1/2 -translate-y-1/2 opacity-40" aria-hidden="true"></div>
 
                     <!-- Interactive terminal: commands are handled in main.js -->
-                    <div class="relative overflow-hidden rounded-2xl border border-line bg-ink/95 text-left shadow-2xl shadow-black/40">
+                    <div class="tilt relative overflow-hidden rounded-2xl border border-line bg-ink/95 text-left shadow-2xl shadow-black/40">
                         <div class="flex items-center gap-2 border-b border-line px-4 py-3">
                             <span class="h-3 w-3 rounded-full bg-line"></span>
                             <span class="h-3 w-3 rounded-full bg-line"></span>
@@ -266,9 +290,9 @@
             <h2 class="mt-2 font-display text-3xl font-normal tracking-tight text-white sm:text-4xl">About me</h2>
             <!-- Bento: photo tile on the left spanning both rows, bio on top, three facts underneath -->
             <div class="stagger mt-10 grid gap-4 md:grid-cols-4">
-                <div class="relative max-h-96 overflow-hidden rounded-2xl border border-line md:row-span-2 md:max-h-none">
-                    <img loading="lazy" decoding="async" src="./public/images/rivaldi.jpg" alt="Rivaldi Syaputra" width="720" height="1080" class="h-full w-full object-cover object-top">
-                    <svg class="absolute bottom-3 right-3 h-24 w-24 text-sky" viewBox="0 0 120 120" aria-hidden="true">
+                <div class="tilt deep relative rounded-2xl border border-line md:row-span-2">
+                    <img loading="lazy" decoding="async" src="./public/images/rivaldi.jpg" alt="Rivaldi Syaputra" width="720" height="1080" class="h-full max-h-96 w-full rounded-2xl object-cover object-top md:max-h-none">
+                    <svg class="absolute -bottom-4 -right-3 h-24 w-24 text-sky" viewBox="0 0 120 120" aria-hidden="true">
                         <defs><path id="badge-circle" d="M16 60a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
                         <circle cx="60" cy="60" r="58" fill="#071226" stroke="#1d3157"/>
                         <g class="medal" style="transform-origin: 60px 60px"><text font-size="9.5" letter-spacing="1.5" fill="#7cc4ff" stroke="none"><textPath href="#badge-circle">AI-ASSISTED FULL-STACK DEVELOPER · </textPath></text></g>
@@ -304,8 +328,12 @@
         <div class="band rev" aria-hidden="true"></div>
 
         <section id="projects" class="reveal mx-auto max-w-6xl px-5 py-24">
+            <div class="stage">
+            <div class="stage-head">
             <p class="flex items-center gap-3 text-sm text-sky"><svg class="medal h-6 w-6" aria-hidden="true"><use href="#i-medal"/></svg>02 / projects</p>
             <h2 class="mt-2 font-display text-3xl font-normal tracking-tight text-white sm:text-4xl">Projects</h2>
+            <button id="flight-toggle" type="button" class="mt-4 rounded-full border border-line bg-ink/80 px-4 py-2 text-xs font-bold text-white transition-colors hover:border-sky hover:text-sky">View as grid</button>
+            </div>
             <!-- Full-width rows; the screenshot alternates sides -->
             <div class="stagger mt-10 space-y-8">
                 <article class="spot group grid overflow-hidden rounded-2xl border border-line bg-panel md:grid-cols-2">
@@ -596,14 +624,14 @@
                     <div class="flex flex-1 flex-col p-6">
                         <p class="font-display text-3xl text-sky/40" aria-hidden="true">10</p>
                         <h3 class="mt-2 text-lg font-bold text-white">Portfolio</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-fog">This website: a single responsive page with an interactive terminal and animated woven patterns, built with HTML and Tailwind CSS and deployed to Netlify on every push.</p>
-                        <p class="mt-4 text-xs text-sky">HTML · Tailwind CSS · JavaScript · Netlify</p>
+                        <p class="mt-2 text-sm leading-relaxed text-fog">This website: a single responsive page with an interactive terminal and a woven 3D world that you fly through as you scroll, built with Three.js and Tailwind CSS and deployed to Netlify on every push.</p>
+                        <p class="mt-4 text-xs text-sky">HTML · Tailwind CSS · Three.js · Netlify</p>
                         <div class="detail mt-4 space-y-3 border-t border-line pt-4 text-sm leading-relaxed text-fog">
                             <p>This website. One page, no build step, drawn around a woven-pattern theme.</p>
                             <h4 class="text-xs text-sky">Features</h4>
-                            <ul class="list-disc space-y-1 pl-5"><li>Terminal in the hero that answers commands and jumps to sections</li><li>Woven background, rosette, and section bands drawn in SVG and canvas</li><li>Skill tabs, project details, and a copy-email button</li><li>Still readable if JavaScript fails, and motion is reduced for visitors who ask for it</li></ul>
+                            <ul class="list-disc space-y-1 pl-5"><li>Terminal in the hero that answers commands and jumps to sections</li><li>Woven 3D world in Three.js with light threads in the hero and a star gate per section, and projects that fly toward the visitor</li><li>Skill tabs, project details, and a copy-email button</li><li>Still readable if JavaScript fails, and motion is reduced for visitors who ask for it</li></ul>
                             <h4 class="text-xs text-sky">Stack</h4>
-                            <p>HTML, Tailwind CSS, JavaScript. Deployed to Netlify on every push.</p>
+                            <p>HTML, Tailwind CSS, JavaScript, Three.js. Deployed to Netlify on every push.</p>
                             <h4 class="text-xs text-sky">Status</h4>
                             <p>Live.</p>
                             <h4 class="text-xs text-sky">Flow</h4>
@@ -660,6 +688,7 @@
                         </div>
                     </div>
                 </article>
+            </div>
             </div>
         </section>
 
@@ -882,5 +911,6 @@
     </footer>
 
     <script src="./public/js/main.js"></script>
+    <script type="module" src="./public/js/scene.js"></script>
 </body>
 </html>

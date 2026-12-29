@@ -10,6 +10,7 @@ Live: https://rivaldi12.netlify.app
 |---|---|
 | `index.html` | The whole site: one page, Tailwind CSS from the CDN, no build step |
 | `public/js/main.js` | Interactions: hero terminal, woven canvas, skill tabs, project details dialog |
+| `public/js/scene.js` | The 3D world behind the page (Three.js from the CDN); the flat backdrop stays if it cannot run |
 | `public/images`, `public/pdf` | Screenshots, logos, certificates, and the CVs |
 | `cv/build.py` | Builds the two ATS CVs (English and Indonesian) into `public/pdf/` |
 | `temanair/` | Teman Air, a dependency-free landing page, hosted here as a live demo at `/temanair/` |

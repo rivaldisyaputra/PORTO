@@ -54,16 +54,63 @@ document.querySelectorAll('.spot').forEach((card) => {
 if (!reducedMotion) {
     document.querySelectorAll('.tilt').forEach((card) => {
         card.addEventListener('pointermove', (e) => {
-            if (e.pointerType !== 'mouse') return;
+            if (e.pointerType !== 'mouse' || card.matches(':focus-within')) return; // hold still while someone types or tabs in it
             const r = card.getBoundingClientRect();
             const x = (e.clientX - r.left) / r.width - 0.5;
             const y = (e.clientY - r.top) / r.height - 0.5;
             card.style.transition = 'transform .1s linear';
-            card.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+            card.style.transform = `perspective(900px) rotateX(${(-y * 14).toFixed(2)}deg) rotateY(${(x * 14).toFixed(2)}deg) translateY(-4px)`;
         });
         card.addEventListener('pointerleave', () => { card.style.transition = ''; card.style.transform = ''; });
     });
 }
+
+// Project flight: the cards wait one behind another in depth, and scrolling brings each to the front, then past the camera
+const projects = $('projects');
+const flightBtn = $('flight-toggle');
+const flyCards = [...projects.querySelectorAll('article')];
+const canFly = matchMedia('(min-width: 768px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
+const STEP = 0.7; // screens of scroll per card
+let wantsGrid = false;
+const flying = () => projects.classList.contains('flight');
+const fly = () => {
+    if (!flying()) return;
+    const at = Math.min(Math.max(-projects.getBoundingClientRect().top / (STEP * innerHeight), 0), flyCards.length - 1);
+    const k = Math.floor(at), f = at - k;
+    const pos = k + (f < 0.5 ? 4 * f ** 3 : 1 - (2 - 2 * f) ** 3 / 2); // eased, so each card rests at the front
+    flyCards.forEach((card, i) => {
+        const d = i - pos, side = i % 2 ? 1 : -1; // d > 0: still ahead, d < 0: flying past
+        const x = side * (d > 0 ? Math.min(d, 1.6) * 460 : d * 700);
+        const opacity = d > 0 ? Math.max(0, 1 - d * 0.24) : Math.max(0, 1 + d * 2);
+        card.style.translate = `calc(-50% + ${x.toFixed(1)}px) -50% ${(d > 0 ? -d * 1000 : Math.min(-d, 1) * 800).toFixed(1)}px`;
+        card.style.scale = Math.min(1, (innerHeight - 200) / card.offsetHeight);
+        card.style.opacity = opacity;
+        card.style.zIndex = flyCards.length - i;
+        card.style.pointerEvents = Math.abs(d) < 0.5 ? 'auto' : 'none';
+    });
+};
+const setFlight = () => {
+    const on = canFly.matches && !wantsGrid;
+    document.documentElement.classList.toggle('can-fly', canFly.matches);
+    projects.classList.toggle('flight', on);
+    projects.style.height = on ? `${((flyCards.length - 1) * STEP + 1) * 100}vh` : '';
+    flightBtn.textContent = on ? 'View as grid' : 'View in 3D';
+    if (!on) flyCards.forEach((card) => ['translate', 'scale', 'opacity', 'z-index', 'pointer-events'].forEach((p) => card.style.removeProperty(p)));
+    fly();
+};
+flightBtn.addEventListener('click', () => {
+    wantsGrid = !wantsGrid;
+    setFlight();
+    projects.scrollIntoView({ behavior: 'instant' });
+});
+canFly.addEventListener('change', setFlight);
+addEventListener('scroll', fly, { passive: true });
+addEventListener('resize', fly);
+// Keyboard: tabbing into a card that is still far away brings it to the front
+flyCards.forEach((card, i) => card.addEventListener('focusin', () => {
+    if (flying() && card.style.pointerEvents === 'none') scrollTo({ top: projects.getBoundingClientRect().top + scrollY + i * STEP * innerHeight, behavior: 'instant' });
+}));
+setFlight();
 
 // Hero weave: a lattice of diamonds. A wave keeps travelling through it; diamonds near the pointer swell and turn gold
 const weave = $('weave');
