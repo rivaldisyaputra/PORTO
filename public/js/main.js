@@ -283,7 +283,7 @@ const commands = {
     projects: { text: 'Eleven projects: an ERP used across 130+ outlets, a face-recognition attendance app, and nine more.', go: 'projects' },
     experience: { text: 'AI-assisted full-stack developer at Exo Drinks since 2026, IT support and freelance work before that, UNIKOM, SMKN 4 Bandung.', go: 'experience' },
     certs: { text: 'Eight certificates: Cisco Networking Academy, Hackpoint, Digitalent, Talenta AI.', go: 'certificates' },
-    contact: { text: 'rivaldisyaputra029@gmail.com', go: 'contact' },
+    contact: { text: 'rivaldisyaputra029@gmail.com or WhatsApp +62 896-5575-6358', go: 'contact' },
     cv: { text: 'Opening CV in a new tab.', open: CV },
 };
 

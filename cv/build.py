@@ -1,6 +1,6 @@
 """Builds the two ATS CVs. Run:  python3 cv/build.py   (needs Google Chrome for the PDF step)
 Edit the text in DATA below, then re-run. Output: cv/cv-en.html, cv/cv-id.html and the PDFs in public/pdf/."""
-import html, pathlib, subprocess
+import html, pathlib, re, subprocess
 
 HERE = pathlib.Path(__file__).parent
 PDF_DIR = HERE.parent / 'public' / 'pdf'
@@ -27,20 +27,19 @@ DATA = {
     'Implemented audit logging so every data change traces to a user and a time; wrote migrations and automated tests.',
     'Building Exo Absensi, a face-recognition attendance app: Expo mobile app, Fastify and PostgreSQL API, React back office with two-factor sign-in, on-device anti-spoofing and server-side geofence.']),
    ('IT Support', 'Exo Drinks', 'Sep 2025 - Dec 2025', [
-    'Maintained company hardware, software and CCTV, resolved day-to-day user issues, and trained staff on vendor applications.']),
+    'Maintained hardware, software, and CCTV across 150 outlets, resolved user issues, and trained staff on vendor applications.']),
    ('Freelance Web Developer & Owner', 'Guppy Pasundan', '2023 - 2025', [
-    'Took on freelance web development projects.',
-    'Ran Guppy Pasundan, a guppy breeding business that sells online, and built its storefront (Next.js, Supabase).']),
+    'Ran Guppy Pasundan, an online guppy breeding business; its storefront (Next.js, Supabase) is in development.']),
   ],
   proj=[
-   ('Senam Otak', 'senam-otak.com', 'Live tryout platform for the SKD CPNS exam: 110 questions on a 100-minute timer, scheduled mass tryouts with a ranking, Office practice. Next.js 16, Payload CMS 3, PostgreSQL, Docker.'),
+   ('Senam Otak', 'senam-otak.com', 'Live tryout platform for the SKD CPNS exam, built solo: 110 questions on a 100-minute timer, scheduled mass tryouts with a ranking, Office practice. Next.js 16, Payload CMS 3, PostgreSQL, Docker.'),
    ('Teman Air', 'rivaldi12.netlify.app/temanair', 'Dependency-free landing page for a swimming school: offline support, SEO structured data, WhatsApp sign-up form.'),
   ],
   edu=[('Universitas Komputer Indonesia (UNIKOM)', "Bachelor's degree, Computer Systems", '2019 - 2023'),
        ('SMKN 4 Bandung', 'Computer and Network Engineering', '2016 - 2019')],
-  skills=[('Web and mobile', 'TypeScript, Next.js, React, React Native (Expo), NestJS, Fastify, Node.js, PHP, Laravel, Tailwind'),
+  skills=[('Web and mobile', 'TypeScript, Next.js, React, React Native (Expo), NestJS, Fastify, Node.js, PHP, Laravel, Tailwind, Vitest'),
           ('Data', 'PostgreSQL, Prisma, MySQL, Redis, Supabase'),
-          ('DevOps', 'Docker, Docker Compose, GitHub Actions (CI/CD), Linux, Nginx, Apache, Prometheus, Grafana'),
+          ('DevOps', 'Git, GitHub, GitHub Actions (CI/CD), Docker, Docker Compose, Linux, Nginx, Apache, Prometheus, Grafana'),
           ('Networking and security', 'TCP/IP, VLAN, VPN, firewall (iptables/nftables), MikroTik, Cisco, Fortinet, IDS/IPS'),
           ('AI-assisted development', 'Claude Code, Antigravity, ChatGPT, Gemini; prompt design, reviewing and testing AI output'),
           ('IT support', 'Hardware and software maintenance, CCTV, user training'),
@@ -67,20 +66,19 @@ DATA = {
     'Menerapkan audit log per pengguna dan waktu; menulis migrasi dan pengujian otomatis.',
     'Membangun Exo Absensi, aplikasi absen pengenalan wajah: aplikasi Expo, API Fastify dan PostgreSQL, back office React dengan 2FA, anti-spoofing di HP, dan geofence di server.']),
    ('IT Support', 'Exo Drinks', 'Sep 2025 - Des 2025', [
-    'Memelihara hardware, software, dan CCTV, menangani kendala pengguna, serta melatih staf memakai aplikasi vendor.']),
+    'Memelihara hardware, software, dan CCTV di 150 outlet, menangani kendala pengguna, dan melatih staf memakai aplikasi vendor.']),
    ('Freelance Web Developer & Pemilik Usaha', 'Guppy Pasundan', '2023 - 2025', [
-    'Mengerjakan proyek pengembangan web secara freelance.',
-    'Menjalankan Guppy Pasundan, usaha guppy yang berjualan online, dan membangun toko online-nya (Next.js, Supabase).']),
+    'Menjalankan Guppy Pasundan, usaha guppy online; tokonya di web (Next.js, Supabase) masih dikembangkan.']),
   ],
   proj=[
-   ('Senam Otak', 'senam-otak.com', 'Platform tryout SKD CPNS yang sudah live: 110 soal dengan timer 100 menit, tryout akbar terjadwal dengan peringkat, latihan Office. Next.js 16, Payload CMS 3, PostgreSQL, Docker.'),
+   ('Senam Otak', 'senam-otak.com', 'Platform tryout SKD CPNS yang sudah live, dibuat sendiri: 110 soal dengan timer 100 menit, tryout akbar terjadwal dengan peringkat, latihan Office. Next.js 16, Payload CMS 3, PostgreSQL, Docker.'),
    ('Teman Air', 'rivaldi12.netlify.app/temanair', 'Landing page sekolah renang tanpa dependensi: dukungan offline, structured data SEO, formulir daftar ke WhatsApp.'),
   ],
   edu=[('Universitas Komputer Indonesia (UNIKOM)', 'S1 Sistem Komputer', '2019 - 2023'),
        ('SMKN 4 Bandung', 'Teknik Komputer dan Jaringan', '2016 - 2019')],
-  skills=[('Web dan mobile', 'TypeScript, Next.js, React, React Native (Expo), NestJS, Fastify, Node.js, PHP, Laravel, Tailwind'),
+  skills=[('Web dan mobile', 'TypeScript, Next.js, React, React Native (Expo), NestJS, Fastify, Node.js, PHP, Laravel, Tailwind, Vitest'),
           ('Data', 'PostgreSQL, Prisma, MySQL, Redis, Supabase'),
-          ('DevOps', 'Docker, Docker Compose, GitHub Actions (CI/CD), Linux, Nginx, Apache, Prometheus, Grafana'),
+          ('DevOps', 'Git, GitHub, GitHub Actions (CI/CD), Docker, Docker Compose, Linux, Nginx, Apache, Prometheus, Grafana'),
           ('Jaringan dan keamanan', 'TCP/IP, VLAN, VPN, firewall (iptables/nftables), MikroTik, Cisco, Fortinet, IDS/IPS'),
           ('Alat AI', 'Claude Code, Antigravity, ChatGPT, Gemini; prompt design, meninjau dan menguji hasil AI'),
           ('IT support', 'Pemeliharaan hardware dan software, CCTV, pelatihan pengguna'),
@@ -146,4 +144,6 @@ for key, d in DATA.items():
     pdf = PDF_DIR / f'{d["file"]}.pdf'
     subprocess.run([CHROME, '--headless', '--disable-gpu', '--no-pdf-header-footer', f'--print-to-pdf={pdf}', src.as_uri()],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    pages = len(re.findall(rb'/Type\s*/Page\b', pdf.read_bytes()))
+    assert pages == 1, f'{pdf.name} has {pages} pages, shorten the text'
     print('built', pdf.name)
